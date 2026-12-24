@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Run the host-native Python graphics tests against a source tree, no OS build needed
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: scripts/run-host-tests.py [--root src] [--cc gcc] [--timeout 120] [filter...]
 import argparse, concurrent.futures, os, pathlib, subprocess, sys

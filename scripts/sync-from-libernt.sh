@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Refresh src/ and patches/ from a LiberNT tree, uncommitted work included
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: scripts/sync-from-libernt.sh <LiberNT tree>
 # Reads the LiberNT tree and never writes to it. src/ is replaced: edit there only after the fork from LiberNT.

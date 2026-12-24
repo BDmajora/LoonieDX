@@ -1,7 +1,7 @@
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     gdb script: find the kernel in memory and store its base for the other scripts
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import gdb,struct
 gdb.execute('set pagination off'); gdb.execute('set architecture i386:x86-64')
 gdb.execute('target remote %s/gdb.sock'%__import__('os').environ['LDX_WORK'])

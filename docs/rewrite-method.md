@@ -1,6 +1,6 @@
 # Rewriting a Windows component
 
-This is the procedure that produced LonnieDX, written so it can be used for another component.
+This is the procedure that produced LoonieDX, written so it can be used for another component.
 
 ## 1. Set the boundary
 

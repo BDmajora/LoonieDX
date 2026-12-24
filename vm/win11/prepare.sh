@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Make the empty disk, firmware variables and answer file install.sh needs
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: LDX_PASSWORD=<guest password> LDX_PRODUCT_KEY=<your key> prepare.sh <Windows 11 ISO>
 set -euo pipefail

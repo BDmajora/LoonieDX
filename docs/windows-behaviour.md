@@ -48,4 +48,4 @@ Test: `d3d8/translation`.
 ## Presentation
 
 - Windowed Direct3D 8, 9 and 12 presents are held to their sync interval. Running them unlimited makes some games run too fast.
-- Drawing on the screen's own device context (`GetDC(NULL)`) shows on Windows even while the desktop is composed. LonnieDX does not match this yet.
+- Drawing on the screen's own device context (`GetDC(NULL)`) shows on Windows even while the desktop is composed. LoonieDX does not match this yet.

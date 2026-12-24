@@ -1,7 +1,7 @@
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Print the faulting thread of a 32-bit minidump and the return addresses on its stack
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import sys; sys.path.insert(0,__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from minidump import *
 D=Dmp(sys.argv[1]); d=D.d; r=D.st[6][1]; tid=struct.unpack_from('<I',d,r)[0]; csz,co=struct.unpack_from('<II',d,r+160)

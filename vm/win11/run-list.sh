@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Run a folder from make-test-list.py on Windows 11; compare with results.py
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: run-list.sh <folder>     results go to <folder>.win11/     QT=<seconds, 900>  LIMIT=<seconds per test, 60>
 . "$(dirname "$0")/../env.sh"

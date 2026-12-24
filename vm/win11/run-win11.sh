@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Run a payload folder (with run.cmd) on a throwaway overlay of the Windows 11 reference image
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: run-win11.sh <payload folder> <results folder>
 # Environment: QT=<seconds, 150>  FATIMG=<image to attach as a second disk>  AUDIO=<QEMU -audiodev option with id=a>

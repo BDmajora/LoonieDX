@@ -17,7 +17,7 @@ All tools read [`env.sh`](../vm/env.sh). Override a value in the environment:
 | `LDX_TREE` | `~/libernt` | Operating system tree. Its path must not contain spaces |
 | `LDX_OUT64`, `LDX_OUT32` | `output-Clang-…-debug` in the tree | Build folders |
 | `LDX_ISO` | `LiberNT.iso` in `LDX_OUT64` | Image to boot |
-| `LDX_WORK` | `~/.local/share/lonniedx` | VM state and results |
+| `LDX_WORK` | `~/.local/share/looniedx` | VM state and results |
 | `LDX_WIN11` | `~/win11-ref` | Windows 11 reference image |
 | `LDX_READY` | `compositor initialized` | Log line that means the desktop is up |
 
@@ -62,7 +62,7 @@ vm/win11/run-list.sh /tmp/dd
 ```
 
 ```bash
-vm/results.py /tmp/dd.win11 ~/.local/share/lonniedx/vm.dd.after/fat/out
+vm/results.py /tmp/dd.win11 ~/.local/share/looniedx/vm.dd.after/fat/out
 ```
 
 ## Guest programs

@@ -2,7 +2,7 @@
 
 A Windows graphics call passes through three layers. The **runtime** (`d3d9.dll`, `d3d12.dll` and so on) checks the call and keeps the API's rules. The **user-mode driver** (UMD), written by the GPU vendor, turns it into GPU commands. The **graphics kernel** (`dxgkrnl.sys`) schedules those commands, manages video memory and puts frames on the display through the vendor's **miniport** (KMD).
 
-LonnieDX implements the runtimes and the graphics kernel. On real hardware it loads the vendor's own Windows drivers.
+LoonieDX implements the runtimes and the graphics kernel. On real hardware it loads the vendor's own Windows drivers.
 
 ```mermaid
 flowchart TD

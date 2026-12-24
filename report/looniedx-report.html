@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>LonnieDX: An Open Reimplementation of the Windows Graphics Stack, Verified by Differential Testing</title>
+<title>LoonieDX: An Open Reimplementation of the Windows Graphics Stack, Verified by Differential Testing</title>
 <style>
 @page { size: A4; margin: 17mm 16mm 18mm 16mm; }
 * { box-sizing: border-box; }
@@ -25,21 +25,21 @@ code { font-family: "Liberation Mono", monospace; font-size: .86em; hyphens: non
 .keep { break-inside: avoid; }
 ul { margin: 0 0 5pt; padding-left: 12pt; } li { margin-bottom: 1.5pt; }
 </style></head><body>
-<div class="bar"><span><b>LonnieDX Technical Report</b> No. 1</span><span>24 December 2026</span><span>Not peer reviewed</span></div>
-<h1>LonnieDX: An Open Reimplementation of the Windows Graphics Stack, Verified by Differential Testing</h1>
-<p class="auth">The LonnieDX Software Foundation</p><p class="aff">Based on LiberNT, ReactX and other open source projects credited in the text</p>
-<div class="abs"><p><b>Abstract.</b> Windows games depend on graphics interfaces introduced over some thirty years, and on behaviour that is often undocumented. We describe LonnieDX, an open source collection of runtimes, a desktop compositor and a graphics kernel for NT-compatible operating systems. It covers DirectDraw, Direct3D 1 to 12, OpenGL and Vulkan, and can load unmodified vendor drivers. Expected behaviour was taken from public documentation and from running identical test binaries on Windows 11. On the build studied, 24 DirectDraw and Direct3D 8 test programs made 5,469 checks in a virtual machine without a failure, and all 37 host tests selected for this repository passed. On an NVIDIA GTX 960, one fault in the unit of a time limit accounted for a complete freeze during the first display mode change; correcting it gave a working desktop. Even so, most games tried on that card with a later build failed, and the causes are largely unexplained. The method, the rules learned and the unsolved problems are recorded as a blueprint for reimplementing other Windows components.</p>
+<div class="bar"><span><b>LoonieDX Technical Report</b> No. 1</span><span>24 December 2026</span><span>Not peer reviewed</span></div>
+<h1>LoonieDX: An Open Reimplementation of the Windows Graphics Stack, Verified by Differential Testing</h1>
+<p class="auth">The LoonieDX Software Foundation</p><p class="aff">Based on LiberNT, ReactX and other open source projects credited in the text</p>
+<div class="abs"><p><b>Abstract.</b> Windows games depend on graphics interfaces introduced over some thirty years, and on behaviour that is often undocumented. We describe LoonieDX, an open source collection of runtimes, a desktop compositor and a graphics kernel for NT-compatible operating systems. It covers DirectDraw, Direct3D 1 to 12, OpenGL and Vulkan, and can load unmodified vendor drivers. Expected behaviour was taken from public documentation and from running identical test binaries on Windows 11. On the build studied, 24 DirectDraw and Direct3D 8 test programs made 5,469 checks in a virtual machine without a failure, and all 37 host tests selected for this repository passed. On an NVIDIA GTX 960, one fault in the unit of a time limit accounted for a complete freeze during the first display mode change; correcting it gave a working desktop. Even so, most games tried on that card with a later build failed, and the causes are largely unexplained. The method, the rules learned and the unsolved problems are recorded as a blueprint for reimplementing other Windows components.</p>
 <p><b>Keywords:</b> Direct3D, WDDM, operating system compatibility, clean-room reimplementation, differential testing, virtual machines</p></div>
 <div class="rule"></div>
 <div class="cols">
 <h2>1. Introduction</h2>
 <p>An operating system that aims to run Windows software must reproduce more than function signatures. Games rely on timing, tolerated errors and the exact effect of rarely used states. Vendor drivers rely on equally precise behaviour in the kernel. Much of this is absent from the documentation.</p>
-<p>LiberNT is a free NT operating system derived from ReactOS that targets Windows 11 compatibility [1]. LonnieDX gathers its graphics work, together with the virtual machine tools built to test it, in one repository for later use in LoonieNT. This report makes three contributions:</p>
+<p>LiberNT is a free NT operating system derived from ReactOS that targets Windows 11 compatibility [1]. LoonieDX gathers its graphics work, together with the virtual machine tools built to test it, in one repository for later use in LoonieNT. This report makes three contributions:</p>
 <ul><li>a description of a stack in which old Direct3D versions share one core and reach modern drivers through Direct3D 12;</li><li>a test method that uses Windows 11 as the reference without reading its code;</li><li>a set of kernel rules derived from failures of a real vendor driver, with tests that pin them.</li></ul>
 <p>The work builds on several projects, and authorship should be read accordingly. The graphics kernel, compositor and Direct3D 10 to 12 runtimes come mainly from LiberNT’s contributors. The Direct3D 8 and 9 runtimes come from ReactX. The mapping from Direct3D 9 to 12 is Microsoft’s open source code [2, 3].</p>
 <h2>2. Background and related work</h2>
 <p>Since Windows Vista, graphics drivers follow the Windows Display Driver Model (WDDM) [4]. A user-mode driver translates API calls into GPU commands, and a kernel-mode miniport controls the hardware. The graphics kernel sits between them and handles scheduling, video memory and display modes.</p>
-<p>Wine implements Direct3D mainly over OpenGL or Vulkan [5]. DXVK implements Direct3D 8 to 11 over Vulkan [6]. Both are designed to run above a host system’s own drivers. LonnieDX instead implements the driver interfaces of Windows, so a vendor’s Windows driver can be used without change. Mesa provides software renderers for machines with no usable GPU [7].</p>
+<p>Wine implements Direct3D mainly over OpenGL or Vulkan [5]. DXVK implements Direct3D 8 to 11 over Vulkan [6]. Both are designed to run above a host system’s own drivers. LoonieDX instead implements the driver interfaces of Windows, so a vendor’s Windows driver can be used without change. Mesa provides software renderers for machines with no usable GPU [7].</p>
 <h2>3. System design</h2>
 <h3>3.1 Runtimes</h3>
 <p>Figure 1 shows the main routes. DirectDraw, Direct3D 8 and Direct3D 9 each link the same static core. Direct3D 1 to 6, including execute buffers, are implemented on the Direct3D 7 device.</p>
@@ -71,7 +71,7 @@ ul { margin: 0 0 5pt; padding-left: 12pt; } li { margin-bottom: 1.5pt; }
 <p>Interfaces were taken from the public SDK and WDK headers. Behaviour came from Microsoft’s documentation and from black-box tests on Windows 11. Project rules prohibit leaked source and the transcription of disassembled code. In a few cases the vendor’s driver binary was examined to learn a fact needed for interoperability, such as the unit of a field.</p>
 <h3>4.2 Differential testing</h3>
 <p>The same test binary runs on Windows 11 and on the system under test, and results are compared check by check. A check that fails on Windows is treated as a wrong expectation. This matters in practice: Windows 11 failed 193 of 85,133 checks in Wine’s four main DirectDraw suites (Table 2).</p>
-<figure><figcaption><b>Table 2.</b> Windows 11 results of Wine’s DirectDraw suites, run as 32-bit programs in a virtual machine. These form the reference, not a result of LonnieDX.</figcaption>
+<figure><figcaption><b>Table 2.</b> Windows 11 results of Wine’s DirectDraw suites, run as 32-bit programs in a virtual machine. These form the reference, not a result of LoonieDX.</figcaption>
 <table><tr><th>Suite</th><th class="n">Checks</th><th class="n">Failures</th><th class="n">Skipped</th></tr>
 <tr><td>ddraw1</td><td class="n">18,203</td><td class="n">61</td><td class="n">15</td></tr><tr><td>ddraw2</td><td class="n">20,488</td><td class="n">44</td><td class="n">19</td></tr><tr><td>ddraw4</td><td class="n">23,405</td><td class="n">44</td><td class="n">26</td></tr><tr><td>ddraw7</td><td class="n">23,037</td><td class="n">44</td><td class="n">27</td></tr><tr class="sum"><td>Total</td><td class="n">85,133</td><td class="n">193</td><td class="n">87</td></tr></table></figure>
 <h3>4.3 Levels of testing</h3>
@@ -111,9 +111,9 @@ ul { margin: 0 0 5pt; padding-left: 12pt; } li { margin-bottom: 1.5pt; }
 <h2>8. Open problems</h2>
 <p>On the GTX 960, the compositor’s first synchronized flip never completes, while immediate flips do. The cause is unknown; flips that time out are retried as immediate ones. Many games have no sound, load slowly or fail to start for reasons not yet found. Known gaps include access to 24-bit and 32-bit depth buffers in DirectDraw, line patterns in Direct3D 8, and Direct3D Retained Mode. The repository lists them in full.</p>
 <h2>9. Conclusion</h2>
-<p>LonnieDX shows that one open code base can offer the Windows graphics interfaces from Direct3D 1 to 12 and drive an unmodified vendor driver to a working desktop. Reliable support for games on that hardware has not been reached. Its test method needs only documentation and a Windows 11 machine used as a black box, so it can be applied to other components. The next steps are to run the current build on the GTX 960, to run the failing games under a debugger, and to build the stack inside LoonieNT.</p>
+<p>LoonieDX shows that one open code base can offer the Windows graphics interfaces from Direct3D 1 to 12 and drive an unmodified vendor driver to a working desktop. Reliable support for games on that hardware has not been reached. Its test method needs only documentation and a Windows 11 machine used as a black box, so it can be applied to other components. The next steps are to run the current build on the GTX 960, to run the failing games under a debugger, and to build the stack inside LoonieNT.</p>
 <h2>Availability</h2>
-<p>Source, tests, virtual machine tools and recorded Windows 11 results are in the LonnieDX repository, based on LiberNT commit <code>ad94352ce94</code> with further changes included. Windows itself is not included. The repository is licensed under GPL-3.0, and files from other projects keep their own licences.</p>
+<p>Source, tests, virtual machine tools and recorded Windows 11 results are in the LoonieDX repository, based on LiberNT commit <code>ad94352ce94</code> with further changes included. Windows itself is not included. The repository is licensed under GPL-3.0, and files from other projects keep their own licences.</p>
 <h2>Acknowledgements</h2>
 <p>This work depends on the contributors to LiberNT, ReactOS, ReactX, Wine, Mesa and LLVM, and on Microsoft’s open source releases. AI tools were used in development and in preparing this report. Windows and Direct3D are trademarks of Microsoft, which has no connection with this project.</p>
 <h2>References</h2>

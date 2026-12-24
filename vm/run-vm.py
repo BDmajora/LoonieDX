@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Boot an installation ISO headless in QEMU with a shared drive, a serial log and a QMP socket
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import argparse, os, shlex, shutil, subprocess, sys, time
 
 p = argparse.ArgumentParser()

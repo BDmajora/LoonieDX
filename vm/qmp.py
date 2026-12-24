@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Type, press keys, take screenshots and give monitor commands to a running VM
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: qmp.py <state directory> <action>...
 #   key:meta_l+r   text:dir   sleep:2   shot:/abs/path.png   hmp:info registers   <any QMP command name>

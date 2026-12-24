@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
-# PURPOSE:     Print lonniedx-report.html to PDF with a private headless Firefox
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# PURPOSE:     Print looniedx-report.html to PDF with a private headless Firefox
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import base64, http.server, json, os, socket, subprocess, tempfile, threading, time
 
 here = os.path.dirname(os.path.abspath(__file__))
-name = 'lonniedx-report'
+name = 'looniedx-report'
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

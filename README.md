@@ -1,6 +1,6 @@
-# LonnieDX
+# LoonieDX
 
-LonnieDX is the graphics stack developed in and for [LiberNT](https://github.com/LiberNT/LiberNT), gathered in one repository for future use in LoonieNT. It holds DirectX from Direct3D 1 to Direct3D 12, OpenGL, Vulkan, the desktop compositor, the WDDM graphics kernel, and the virtual machine tools used to compare them with Windows 11.
+LoonieDX is the graphics stack developed in and for [LiberNT](https://github.com/LiberNT/LiberNT), gathered in one repository for future use in LoonieNT. It holds DirectX from Direct3D 1 to Direct3D 12, OpenGL, Vulkan, the desktop compositor, the WDDM graphics kernel, and the virtual machine tools used to compare them with Windows 11.
 
 It is also a blueprint. The documents record how the parts fit together, what Windows was observed to do, and how the work was tested, so the same method can be used to rewrite other parts of Windows.
 
@@ -9,7 +9,7 @@ It is also a blueprint. The documents record how the parts fit together, what Wi
 | **Status** | Preserved source snapshot. It does not build alone; it needs a LiberNT-style SDK and build system |
 | **Based on** | LiberNT [`ad94352ce94`](patches/libernt-base.txt) plus uncommitted work, 24 December 2026 |
 | **Architectures** | amd64 and i386 (WoW64) were tested. LiberNT also targets arm64 and riscv64 |
-| **Report** | [Technical report (PDF)](report/lonniedx-report.pdf) |
+| **Report** | [Technical report (PDF)](report/looniedx-report.pdf) |
 
 ## What is included
 

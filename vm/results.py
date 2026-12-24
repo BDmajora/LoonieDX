@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Put the results of the same tests from several runs side by side, as checks/failures
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: results.py [-d] <result folder>...    -d shows only tests that differ, failed or did not finish
 import os, re, sys

@@ -1,7 +1,7 @@
 # Settings shared by every VM tool. Override any of them in the environment.
 VM=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 export LDX_TREE=${LDX_TREE:-$HOME/libernt}                        # operating system tree, path without spaces
-export LDX_WORK=${LDX_WORK:-$HOME/.local/share/lonniedx}          # VM state, results and screenshots
+export LDX_WORK=${LDX_WORK:-$HOME/.local/share/looniedx}          # VM state, results and screenshots
 export LDX_WIN11=${LDX_WIN11:-$HOME/win11-ref}                    # Windows 11 reference image
 export LDX_OUT64=${LDX_OUT64:-$LDX_TREE/output-Clang-amd64-debug}
 export LDX_OUT32=${LDX_OUT32:-$LDX_TREE/output-Clang-i386-debug}

@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Run test programs on Windows 11 and keep the output of each
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: run-commands.sh <folder with the programs> "<exe> [arguments]"...     results go to <folder>.win11/
 #   T=<seconds, 170>. Below 80 the VM stops before Windows has booted, which looks like empty results.

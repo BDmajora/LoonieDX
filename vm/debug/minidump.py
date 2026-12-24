@@ -1,7 +1,7 @@
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Read 32-bit minidumps: modules, threads, memory
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import struct,sys,subprocess,os,bisect
 R=os.environ.get('SYM')
 class Dmp:

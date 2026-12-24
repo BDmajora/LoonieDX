@@ -1,7 +1,7 @@
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     gdb script: every thread of every process with the return addresses on its kernel stack
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import gdb,struct,subprocess,json,sys
 import os
 S=os.environ['LDX_WORK']; SY=os.environ['LDX_OUT64']+'/symbols/'

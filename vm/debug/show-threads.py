@@ -1,7 +1,7 @@
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Print threads.json with symbols; argument: frames per thread
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 import json,subprocess,os,sys
 import os
 S=os.environ['LDX_WORK']; SY=os.environ['LDX_OUT64']+'/symbols/'

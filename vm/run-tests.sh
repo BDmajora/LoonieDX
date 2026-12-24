@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Boot an ISO, run a command file in the guest and bring its output back
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: run-tests.sh <name> <guest command file> <max seconds> <files to copy>...
 #   In the command file %R% is the shared drive; anything written there comes back in $LDX_WORK/vm.<name>/fat.

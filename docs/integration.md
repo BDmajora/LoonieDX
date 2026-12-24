@@ -1,4 +1,4 @@
-# Bringing LonnieDX into LoonieNT
+# Bringing LoonieDX into LoonieNT
 
 `src/` keeps LiberNT's paths, so in a tree derived from LiberNT the files can be placed over the same folders. No build outside LiberNT has been tried yet.
 
@@ -22,7 +22,7 @@
 Check that the patch applies before using it:
 
 ```bash
-git apply --check /path/to/LonnieDX/patches/integration.patch
+git apply --check /path/to/LoonieDX/patches/integration.patch
 ```
 
 ## Software drivers

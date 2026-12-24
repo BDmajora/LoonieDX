@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Make and read FAT32 disk images for the guest without mounting them
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 """fatimg.py put IMG MB files... | has IMG name | get IMG dir  : FAT32 image, files in the root; get copies the tree out"""
 import sys,os,struct,subprocess
 SEC=512

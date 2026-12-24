@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Collect built 32-bit test programs and their test names into a folder for ab-test.sh and win11/run-list.sh
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: make-test-list.py <folder> a:<apitest module> w:<winetest module> ...     e.g. a:d3d9 w:ddraw
 import os, re, shutil, subprocess, sys

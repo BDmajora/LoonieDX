@@ -1,8 +1,8 @@
 #!/bin/bash
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Run one test folder on several ISOs at once and print checks and failures side by side
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 #
 # Usage: ab-test.sh <folder from make-test-list.py> <iso>...
 #   W=<seconds per VM, 600>  LIMIT=<seconds per test, 60>  IMG=<MB, 200>. Each VM takes 3 GB of memory.

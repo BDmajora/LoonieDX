@@ -1,7 +1,7 @@
-# PROJECT:     LonnieDX
+# PROJECT:     LoonieDX
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Backtrace a stopped kernel through the QEMU monitor, no gdb needed
-# COPYRIGHT:   Copyright 2026 LonnieDX contributors
+# COPYRIGHT:   Copyright 2026 LoonieDX contributors
 # ksym.py <vm dir>/r2 <cpu> <rip> <rsp> [qwords]: backtrace a stopped kernel through the monitor
 import socket,json,sys,os,struct,subprocess
 R=(os.environ['LDX_OUT64']+'/symbols/'); T=os.environ['PWD']+'/ks.bin'
