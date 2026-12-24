@@ -1,0 +1,79 @@
+ddraw4.c:20709: Driver string: "d3d10warp.dll"
+ddraw4.c:20710: Description string: "Microsoft Basic Display Adapter"
+ddraw4.c:20711: Driver version 0.0.0.0
+ddraw4.c:1380: Tests skipped: Skipping test that crashes WARP occasionally.
+ddraw4.c:3470: Tests skipped: Fewer than 3 different modes supported, skipping mode restore test.
+ddraw4.c:4387: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4389: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4391: Test failed: Got unexpected screen height 800.
+ddraw4.c:4404: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4406: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4408: Test failed: Got unexpected screen height 800.
+ddraw4.c:4412: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4414: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4416: Test failed: Got unexpected screen height 800.
+ddraw4.c:4435: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4437: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4439: Test failed: Got unexpected screen height 800.
+ddraw4.c:4443: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4445: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4447: Test failed: Got unexpected screen height 800.
+ddraw4.c:4467: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4469: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4471: Test failed: Got unexpected screen height 800.
+ddraw4.c:4476: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4478: Test failed: Got unexpected screen height 800.
+ddraw4.c:4491: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4493: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4495: Test failed: Got unexpected screen height 800.
+ddraw4.c:4499: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4501: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4503: Test failed: Got unexpected screen height 800.
+ddraw4.c:4511: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4513: Test failed: Got unexpected screen height 800.
+ddraw4.c:4525: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:4527: Test failed: Got unexpected screen width 1280.
+ddraw4.c:4529: Test failed: Got unexpected screen height 800.
+ddraw4.c:4554: Tests skipped: Following tests require two monitors.
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:5870: Test failed: Display mode restored after good ddraw1::SetCooperativeLevel call
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:5883: Test failed: Display mode restored after ddraw1::SetCooperativeLevel(SETFOCUSWINDOW) call
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:5899: Test failed: Display mode restored after good-bad ddraw1::SetCooperativeLevel() call sequence
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:5918: Test failed: Display mode restored after ddraw1-ddraw4 SetCooperativeLevel() call sequence
+ddraw4.c:5826: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw4.c:7522: Test failed: Failed to lock surface, type primary, hr 0x80004001.
+ddraw4.c:8517: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw4.c:9315: Test failed: Failed to blit to primary surface, hr 0x80004001.
+ddraw4.c:10267: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw4.c:10452: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw4.c:11733: Tests skipped: D3DFMT_X8L8V8U8 textures not supported, skipping.
+ddraw4.c:11733: Tests skipped: D3DFMT_X8L8V8U8 textures not supported, skipping.
+ddraw4.c:11733: Tests skipped: D3DFMT_L6V5U5 textures not supported, skipping.
+ddraw4.c:11733: Tests skipped: D3DFMT_L6V5U5 textures not supported, skipping.
+ddraw4.c:12020: Tests skipped: Overlays or some YUV formats not supported, skipping YUV colorfill tests.
+ddraw4.c:12753: Tests skipped: Nvidia A4R4G4B4 color keying blit bug detected, skipping.
+ddraw4.c:13258: Tests skipped: Failed to create a YV12 overlay, skipping test.
+ddraw4.c:13380: Tests skipped: Failed to create a UYVY overlay, skipping test.
+ddraw4.c:13460: Tests skipped: Failed to create a UYVY overlay, skipping test.
+ddraw4.c:14047: Tests skipped: Failed to create surface for format D3DFMT_A2R10G10B10 (hr 0x88760091), skipping tests.
+ddraw4.c:14473: HAL line edge antialiasing support: 0x1000.
+ddraw4.c:14475: HAL triangle edge antialiasing support: 0x1000.
+ddraw4.c:14477: HEL line edge antialiasing support: 0.
+ddraw4.c:14479: HEL triangle edge antialiasing support: 0.
+ddraw4.c:16682: Tests skipped: Format 1 not supported, skipping test.
+ddraw4.c:16682: Tests skipped: Format 2 not supported, skipping test.
+ddraw4.c:16682: Tests skipped: Format 3 not supported, skipping test.
+ddraw4.c:16682: Tests skipped: Format 4 not supported, skipping test.
+ddraw4.c:18654: Tests skipped: Skipping test (1, 2), cannot blit R5G5B5X1 -> R5G5B5A1, hr 0x80004001.
+ddraw4.c:18769: Tests skipped: Failed to find a different mode than 1280x800.
+ddraw4.c:19047: Tests skipped: Failed to find a display mode with a different frequency.
+ddraw4.c:20359: Tests skipped: format UYVY: Failed to create surface, hr 0x88760091.
+ddraw4.c:20359: Tests skipped: format YV12: Failed to create surface, hr 0x80004001.
+ddraw4.c:20359: Tests skipped: format NV12: Failed to create surface, hr 0x80004001.
+
+ddraw4: 23405 tests executed (0 marked as todo, 44 failures), 26 skipped.

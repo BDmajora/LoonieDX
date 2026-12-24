@@ -1,0 +1,2 @@
+%R%\d3d9_apitest.exe present_interval > %R%\p9.txt 2>&1
+%R%\d3d8_apitest.exe present_interval > %R%\p8.txt 2>&1

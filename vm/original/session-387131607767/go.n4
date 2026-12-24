@@ -1,0 +1,10 @@
+%R%\ddraw_apitest.exe Direct3D3 > %R%\3.txt 2>&1
+%R%\ddraw_apitest.exe Direct3D7 > %R%\7.txt 2>&1
+%R%\ddraw_winetest.exe ddraw1 > %R%\wddraw1.txt 2>&1
+%R%\ddraw_winetest.exe ddraw2 > %R%\wddraw2.txt 2>&1
+%R%\ddraw_winetest.exe ddraw4 > %R%\wddraw4.txt 2>&1
+%R%\ddraw_winetest.exe ddraw7 > %R%\wddraw7.txt 2>&1
+%R%\ddraw_winetest.exe d3d > %R%\wd3d.txt 2>&1
+%R%\ddraw_winetest.exe visual > %R%\wvisual.txt 2>&1
+%R%\ddraw_winetest.exe refcount > %R%\wrefcount.txt 2>&1
+%R%\ddraw_winetest.exe dsurface > %R%\wdsurface.txt 2>&1

@@ -1,0 +1,85 @@
+2026-12-22T19:35:17.551Z Bash 
+cd ~/libernt/modules/rostests/apitests/vulkan-1; python3 - <<'E'
+p='loader_parts.h'; s=open(p).read()
+s=s.replace("    BOOL NoPhysicalDeviceProcAddr;\n","    BOOL NoPhysicalDeviceProcAddr;\n    BOOL KnowsEverything;\n    const char *Missing;\n"); open(p,'w').write(s)
+p='loader_driver.c'; s=open(p).read()
+s=s.replace("    return Find(DeviceEntries, ARRAYSIZE(DeviceEntries), Name);\n}\n\nstatic const ENTRY PhysicalEntries","    PFN_vkVoidFunction Function = Find(DeviceEntries, ARRAYSIZE(DeviceEntries), Name);\n\n    return Function || !PartConfig.KnowsEverything ? Function : (PFN_vkVoidFunction)DriverUnused;\n}\n\nstatic const ENTRY PhysicalEntries")
+s=s.replace("    PFN_vkVoidFunction Function;\n\n    if (!strcmp(Name, \"vkEnumerateInstanceVersion\"))","    PFN_vkVoidFunction Function;\n\n    if (PartConfig.Missing && strstr(Name, PartConfig.Missing))\n        return NULL;\n    if (!strcmp(Name, \"vkEnumerateInstanceVersion\"))")
+s=s.replace("    return Function ? Function : Find(DeviceEntries, ARRAYSIZE(DeviceEntries), Name);","    return Function ? Function : DriverGetDeviceProcAddr(VK_NULL_HANDLE, Name);")
+open(p,'w').write(s)
+E
+S=/tmp/claude-1000/s/326071798270/scratchpad; cd $S; python3 - <<'E'
+import re,os
+I=os.path.expanduser('~/libernt/submodules/mesa/include/vulkan/')
+t=open(I+'vulkan_core.h').read()+open(I+'vulkan_win32.h').read()
+names=re.findall(r'VKAPI_ATTR[\w\s\*]+?VKAPI_CALL\s+(vk\w+)',t)
+exts=re.findall(r'#define VK_\w+_EXTENSION_NAME\s+"(VK_\w+)"',t)
+open('names.h','w').write('static const char *const AllNames[] = {\n'+''.join('"%s",\n'%n for n in names)+'"vkGetPhysicalDevicePrivateTEST","vkDevicePrivateTEST","vkNothing","Nothing"};\nstatic const char *const AllExts[] = {\n'+''.join('"%s",\n'%n for n in exts)+'};\n')
+print(len(names),len(exts))
+s=open(os.path.expanduser('~/libernt/modules/rostests/apitests/vulkan-1/loader.c')).read()
+probe='''
+#include "names.h"
+static void Dump(const char *What, VkInstance Instance, VkDevice Device, char *Base)
+{
+    ULONG i;
+    for (i = 0; i < ARRAYSIZE(AllNames); i++)
+    {
+        PFN_vkVoidFunction F = Device ? pvkGetDeviceProcAddr(Device, AllNames[i]) : pvkGetInstanceProcAddr(Instance, AllNames[i]);
+        if (Base && Base[i] == (F != NULL)) continue;
+        printf("LOG %s %s %d %s\\n", What, AllNames[i], F != NULL, F && GetModuleHandleA("vulkan-1.dll") && (char*)F > (char*)GetModuleHandleA("vulkan-1.dll") && (char*)F < (char*)GetModuleHandleA("vulkan-1.dll") + 0x160000 ? "loader" : F ? "driver" : "-");
+    }
+}
+static void CaseNames(void)
+{
+    PART_CONFIG *C = DriverA();
+    static char Base[2000];
+    VkPhysicalDevice D[4]; uint32_t n;
+    ULONG Pass, i, k;
+    for (Pass = 0; Pass < 2; Pass++)
+    {
+        VkInstance I; VkDevice Dev; char W[200];
+        C->KnowsEverything = Pass;
+        memset(C->InstanceExtensions, 0, sizeof(C->InstanceExtensions));
+        LineCount = 0;
+        I = Create(VK_API_VERSION_1_3, NULL, NULL, NULL, NULL);
+        for (i = 0; i < ARRAYSIZE(AllNames); i++) Base[i] = pvkGetInstanceProcAddr(I, AllNames[i]) != NULL;
+        sprintf(W, "inst%lu", Pass); Dump(W, I, NULL, NULL);
+        n = 4; pvkEnumeratePhysicalDevices(I, &n, D);
+        Dev = CreateDevice(D[0], NULL, NULL, NULL);
+        sprintf(W, "dev%lu", Pass); Dump(W, I, Dev, NULL);
+        pvkDestroyDevice(Dev, NULL);
+        pvkDestroyInstance(I, NULL);
+        I = Create(VK_API_VERSION_1_0, NULL, NULL, NULL, NULL);
+        sprintf(W, "ten%lu", Pass); Dump(W, I, NULL, Base);
+        pvkDestroyInstance(I, NULL);
+        for (k = 0; k < ARRAYSIZE(AllExts); k++)
+        {
+            VkInstanceCreateInfo Info = { VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO };
+            C->InstanceExtensions[0] = AllExts[k];
+            Info.enabledExtensionCount = 1; Info.ppEnabledExtensionNames = &AllExts[k];
+            LineCount = ARRAYSIZE(Lines);
+            I = NULL;
+            if (pvkCreateInstance(&Info, NULL, &I)) continue;
+            printf("LOG known %s\\n", AllExts[k]);
+            sprintf(W, "ext%lu %s", Pass, AllExts[k]); Dump(W, I, NULL, Base);
+            if (Pass) { n = 4; pvkEnumeratePhysicalDevices(I, &n, D); Dev = CreateDevice(D[0], NULL, NULL, NULL);
+            { static char DB[2000]; if (!k) ; } 
+            pvkDestroyDevice(Dev, NULL); }
+            pvkDestroyInstance(I, NULL);
+        }
+    }
+}
+static const struct
+{
+    const char *Name;
+    void (*Run)(void);'''
+i=s.index('static const struct\n{\n    const char *Name;\n    void (*Run)(void);')
+s=s[:i]+probe+s[i+len('static const struct\n{\n    const char *Name;\n    void (*Run)(void);'):]
+s=s.replace('} Cases[] =\n{\n','} Cases[] =\n{\n    { "names", CaseNames, { "VK_DRIVER_FILES", "%\\\\a.json" } },\n',1)
+s=re.sub(r'(\{ "names".*?\n).*?(\n\};)',lambda m:m.group(1)+m.group(2),s,1,re.S)
+open('vkprobe.c','w').write(s)
+E
+sed -i 's/-Ishimv /-Ishimv -I$S -D__LIBERNT__ /' vkw64.sh
+sed 's#\$T0/loader.c \$O/o#$S/vkprobe.c $O/o#; s#wvk64#wvkp64#g; s#vk\.w11_64#vkp.w11_64#' vkw64.sh > vkp64.sh
+sed 's/x86_64-w64/i686-w64/g; s/wvkp64/wvkp32/g; s/w11_64/w11_32/' vkp64.sh > vkp32.sh
+bash vkp64.sh; bash vkp32.sh; bash vkw64.sh; ls -la vkp.w11*; f(){ sed 's/^loader.c:[0-9]*: //' $1 | /usr/bin/grep "^CASE\|^LOG"; };  f vk.w11_64 > a2; diff a1 a2

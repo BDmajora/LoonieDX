@@ -1,0 +1,2 @@
+%R%\msvcp60_apitest.exe OldNames > %R%\o.txt 2>&1
+%R%\msvcp60_apitest.exe CharTraits > %R%\c.txt 2>&1

@@ -1,0 +1,2 @@
+%R%\d3d9_apitest.exe lockable_depth > %R%\l.txt 2>&1
+%R%\ddraw_apitest.exe Direct3D7 > %R%\d.txt 2>&1

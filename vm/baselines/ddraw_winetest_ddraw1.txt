@@ -1,0 +1,81 @@
+ddraw1.c:17045: Driver string: "d3d10warp.dll"
+ddraw1.c:17046: Description string: "Microsoft Basic Display Adapter"
+ddraw1.c:17047: Driver version 0.0.0.0
+ddraw1.c:143: Test failed: Failed to create foreground window
+ddraw1.c:2721: Test failed: Failed to set foreground window.
+ddraw1.c:2809: Test failed: Failed to set foreground window.
+ddraw1.c:2819: Test failed: Expected window extended style 0x100, got 0x108.
+ddraw1.c:2881: Test failed: Failed to set foreground window.
+ddraw1.c:2884: Test failed: Expected window style 0x34cf0000, got 0x14cf0000.
+ddraw1.c:3153: Tests skipped: Fewer than 3 different modes supported, skipping mode restore test.
+ddraw1.c:3971: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:3973: Test failed: Got unexpected screen width 1280.
+ddraw1.c:3975: Test failed: Got unexpected screen height 800.
+ddraw1.c:3988: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:3990: Test failed: Got unexpected screen width 1280.
+ddraw1.c:3992: Test failed: Got unexpected screen height 800.
+ddraw1.c:3996: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:3998: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4000: Test failed: Got unexpected screen height 800.
+ddraw1.c:4019: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:4021: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4023: Test failed: Got unexpected screen height 800.
+ddraw1.c:4027: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:4029: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4031: Test failed: Got unexpected screen height 800.
+ddraw1.c:4051: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:4053: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4055: Test failed: Got unexpected screen height 800.
+ddraw1.c:4060: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4062: Test failed: Got unexpected screen height 800.
+ddraw1.c:4075: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:4077: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4079: Test failed: Got unexpected screen height 800.
+ddraw1.c:4083: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:4085: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4087: Test failed: Got unexpected screen height 800.
+ddraw1.c:4095: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4097: Test failed: Got unexpected screen height 800.
+ddraw1.c:4109: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw1.c:4111: Test failed: Got unexpected screen width 1280.
+ddraw1.c:4113: Test failed: Got unexpected screen height 800.
+ddraw1.c:4138: Tests skipped: Following tests require two monitors.
+ddraw1.c:4562: Test failed: Expected WM_ACTIVATEAPP, but did not receive it.
+ddraw1.c:4574: Test failed: Expected WM_ACTIVATEAPP, but did not receive it.
+ddraw1.c:4586: Test failed: Expected WM_ACTIVATEAPP, but did not receive it.
+ddraw1.c:4608: Test failed: Expected WM_ACTIVATEAPP, but did not receive it.
+ddraw1.c:5296: Test failed: Failed to lock surface, type primary, hr 0x80004001.
+ddraw1.c:440: Test failed: Failed to lock surface, hr 0x80004001.
+ddraw1.c:452: Test failed: Failed to unlock surface, hr 0x88760248.
+ddraw1.c:5930: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw1.c:6794: Test failed: Failed to blit to primary surface, hr 0x80004001.
+ddraw1.c:8426: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw1.c:8611: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw1.c:8806: Test failed: Failed to set foreground window.
+ddraw1.c:8808: Test failed: Got unexpected hr 0.
+ddraw1.c:8810: Test failed: Got unexpected hr 0.
+ddraw1.c:8812: Test failed: Got unexpected hr 0.
+ddraw1.c:8814: Test failed: Got unexpected hr 0.
+ddraw1.c:8824: Test failed: Got unexpected hr 0.
+ddraw1.c:8826: Test failed: Got unexpected hr 0.
+ddraw1.c:8828: Test failed: Got unexpected hr 0.
+ddraw1.c:8834: Test failed: Got unexpected hr 0.
+ddraw1.c:8836: Test failed: Got unexpected hr 0.
+ddraw1.c:8842: Test failed: Got unexpected hr 0.
+ddraw1.c:8890: Test failed: Failed to set foreground window.
+ddraw1.c:9857: Tests skipped: Overlays or some YUV formats not supported, skipping YUV colorfill tests.
+ddraw1.c:10430: Tests skipped: Nvidia A4R4G4B4 color keying blit bug detected, skipping.
+ddraw1.c:10917: Tests skipped: Failed to create a YV12 overlay, skipping test.
+ddraw1.c:11039: Tests skipped: Failed to create a UYVY overlay, skipping test.
+ddraw1.c:11119: Tests skipped: Failed to create a UYVY overlay, skipping test.
+ddraw1.c:11602: Tests skipped: Failed to create surface for format D3DFMT_A2R10G10B10 (hr 0x88760091), skipping tests.
+ddraw1.c:14424: Test failed: WM_KILLFOCUS was not received.
+ddraw1.c:15158: Tests skipped: Failed to find a different mode than 1280x800.
+ddraw1.c:15389: Test failed: Failed to set foreground window.
+ddraw1.c:15399: Test failed: Expect window rect (0,0)-(1280,800), got (0,0)-(1279,799).
+ddraw1.c:15406: Test failed: Expect window rect (0,0)-(1280,800), got (0,0)-(1279,799).
+ddraw1.c:16695: Tests skipped: format UYVY: Failed to create surface, hr 0x88760091.
+ddraw1.c:16695: Tests skipped: format YV12: Failed to create surface, hr 0x80004001.
+ddraw1.c:16695: Tests skipped: format NV12: Failed to create surface, hr 0x80004001.
+
+ddraw1: 18203 tests executed (0 marked as todo, 61 failures), 15 skipped.

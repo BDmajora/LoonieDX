@@ -1,0 +1,1 @@
+%R%\user32_apitest.exe ClipCursor > %R%\clip.txt 2>&1

@@ -1,0 +1,1 @@
+. /tmp/claude-1000/s/387131607767/scratchpad/vm/mic.env; cd $S; for t in r s b i c d t; do tr -d '\r' < vm.$1/fat/y_$t.txt > x.$t; tr -d '\r' < w81res/d8dump_${t}_32.txt > w.$t; echo "== $t: $(diff w.$t x.$t | grep -c '^[<>]') of $(wc -l < w.$t)"; done

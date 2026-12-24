@@ -1,0 +1,2 @@
+%R%\ddraw_apitest.exe Direct3D3 > %R%\3.txt 2>&1
+%R%\ddraw_apitest.exe Direct3D7 > %R%\7.txt 2>&1

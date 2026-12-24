@@ -1,0 +1,78 @@
+ddraw7.c:21117: Driver string: "d3d10warp.dll"
+ddraw7.c:21118: Description string: "Microsoft Basic Display Adapter"
+ddraw7.c:21119: Driver version 0.0.0.0
+ddraw7.c:3231: Tests skipped: Fewer than 3 different modes supported, skipping mode restore test.
+ddraw7.c:4148: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4150: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4152: Test failed: Got unexpected screen height 800.
+ddraw7.c:4165: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4167: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4169: Test failed: Got unexpected screen height 800.
+ddraw7.c:4173: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4175: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4177: Test failed: Got unexpected screen height 800.
+ddraw7.c:4196: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4198: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4200: Test failed: Got unexpected screen height 800.
+ddraw7.c:4204: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4206: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4208: Test failed: Got unexpected screen height 800.
+ddraw7.c:4228: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4230: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4232: Test failed: Got unexpected screen height 800.
+ddraw7.c:4237: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4239: Test failed: Got unexpected screen height 800.
+ddraw7.c:4252: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4254: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4256: Test failed: Got unexpected screen height 800.
+ddraw7.c:4260: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4262: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4264: Test failed: Got unexpected screen height 800.
+ddraw7.c:4272: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4274: Test failed: Got unexpected screen height 800.
+ddraw7.c:4286: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:4288: Test failed: Got unexpected screen width 1280.
+ddraw7.c:4290: Test failed: Got unexpected screen height 800.
+ddraw7.c:4315: Tests skipped: Following tests require two monitors.
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:5620: Test failed: Display mode restored after good ddraw1::SetCooperativeLevel call
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:5633: Test failed: Display mode restored after ddraw1::SetCooperativeLevel(SETFOCUSWINDOW) call
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:5649: Test failed: Display mode restored after good-bad ddraw1::SetCooperativeLevel() call sequence
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:5668: Test failed: Display mode restored after ddraw1-ddraw7 SetCooperativeLevel() call sequence
+ddraw7.c:5576: Test failed: Failed to set display mode, hr 0x80004001.
+ddraw7.c:7427: Test failed: Failed to lock surface, type primary, hr 0x80004001.
+ddraw7.c:8485: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw7.c:9266: Test failed: Failed to blit to primary surface, hr 0x80004001.
+ddraw7.c:10129: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw7.c:10314: Tests skipped: Failed to set 8 bpp display mode, skipping test.
+ddraw7.c:11826: Tests skipped: D3DFMT_X8L8V8U8 textures not supported, skipping.
+ddraw7.c:11826: Tests skipped: D3DFMT_X8L8V8U8 textures not supported, skipping.
+ddraw7.c:11826: Tests skipped: D3DFMT_L6V5U5 textures not supported, skipping.
+ddraw7.c:11826: Tests skipped: D3DFMT_L6V5U5 textures not supported, skipping.
+ddraw7.c:12108: Tests skipped: Overlays or some YUV formats not supported, skipping YUV colorfill tests.
+ddraw7.c:12713: Tests skipped: Skipping test on WARP driver.
+ddraw7.c:13363: Tests skipped: Failed to create a YV12 overlay, skipping test.
+ddraw7.c:13485: Tests skipped: Failed to create a UYVY overlay, skipping test.
+ddraw7.c:13565: Tests skipped: Failed to create a UYVY overlay, skipping test.
+ddraw7.c:14149: Tests skipped: Failed to create surface for format D3DFMT_A2R10G10B10 (hr 0x88760091), skipping tests.
+ddraw7.c:14577: Line edge antialiasing support: 0x1000.
+ddraw7.c:14579: Triangle edge antialiasing support: 0x1000.
+ddraw7.c:14808: Tests skipped: SetDisplayMode failed, skipping test.ddraw7.c:15814: Max user clip planes: 8.
+ddraw7.c:16026: Tests skipped: Running on WARP, skipping test.
+ddraw7.c:16245: Tests skipped: Format 1 not supported, skipping test.
+ddraw7.c:16245: Tests skipped: Format 2 not supported, skipping test.
+ddraw7.c:16245: Tests skipped: Format 3 not supported, skipping test.
+ddraw7.c:16245: Tests skipped: Format 4 not supported, skipping test.
+ddraw7.c:18785: Tests skipped: Skipping test (1, 2), cannot blit R5G5B5X1 -> R5G5B5A1, hr 0x80004001.
+ddraw7.c:19147: Tests skipped: Failed to find a different mode than 1280x800.
+ddraw7.c:19425: Tests skipped: Failed to find a display mode with a different frequency.
+ddraw7.c:20757: Tests skipped: format UYVY: Failed to create surface, hr 0x88760091.
+ddraw7.c:20757: Tests skipped: format YV12: Failed to create surface, hr 0x80004001.
+ddraw7.c:20757: Tests skipped: format NV12: Failed to create surface, hr 0x80004001.
+
+ddraw7: 23037 tests executed (0 marked as todo, 44 failures), 27 skipped.

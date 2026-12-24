@@ -1,0 +1,1 @@
+start "" /wait %R%\snd32.exe %R%\snd.txt

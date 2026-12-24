@@ -1,0 +1,6 @@
+%R%\d3d9_apitest.exe present_interval > %R%\p9.txt 2>&1
+%R%\d3d8_apitest.exe present_interval > %R%\p8.txt 2>&1
+%R%\dxgi_apitest.exe present_interval > %R%\pdxgi.txt 2>&1
+%R%\dd32.exe %R%\dd.txt 640 480
+%R%\dd32.exe %R%\ddn.txt 0 0
+start "" /wait %R%\pace32.exe %R%\pace.txt

@@ -1,0 +1,1 @@
+start "" /wait %R%\pace32.exe %R%\pace.txt

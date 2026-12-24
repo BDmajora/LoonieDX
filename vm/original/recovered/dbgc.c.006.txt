@@ -1,0 +1,9 @@
+2026-12-22T16:47:38.291Z Bash 
+. /tmp/claude-1000/s/326071798270/scratchpad/mic.env; cd $S; python3 - <<'E'
+s=open('d8dump.c').read()
+s=s.replace('printf("create %lx\\n",h);if(h)return 1;','printf("create %lx\\n",h);if(h)return 1;{HMODULE u=GetModuleHandleA("ucrtbase.dll");int(__cdecl*f)(int)=u?(void*)GetProcAddress(u,"_set_error_mode"):0;if(f)f(1);}',1)
+open('d8dumc.c','w').write(s)
+E
+i686-w64-mingw32-gcc -w -O1 -DSTANDALONE -I$S/shim -D__USE_MINGW_ANSI_STDIO=0 -D_WIN32_WINNT=0xA00 -DINITGUID -o w81/d8dumc.exe d8dumc.c -ld3d8 -luser32 -lgdi32 2>&1 | head -5; i686-w64-mingw32-gcc -w -O1 -o w72/dbgc.exe w72/dbgc.c -lpsapi || exit
+{ cat sys9.txt; echo 'copy %R%\d3d9.dll x:\w'; echo 'd3d9_apitest garbage_floats > %R%\gf.txt'; echo 'd3d8_apitest translation > %R%\tr.txt'; for t in r s b i c d t; do printf 'echo '$t' %%time%% >> %%R%%\\t.txt\ndbgc d8dumc.exe '$t' 32 > %%R%%\\x_'$t'.txt 2>&1\n'; done; } > go.mx
+ISO=$S/fix14.iso timeout 290 ./bk.sh mx go.mx 230 w81/d8dumc.exe w72/dbgc.exe w82/d3d9_apitest.exe w82/d3d8_apitest.exe dbg9/d3d9on12.dll dbg9/d3d9.dll | tail -2; cat vm.mx/fat/t.txt; tail -qn1 vm.mx/fat/{gf,tr}.txt; wc -l vm.mx/fat/x_*; grep -h "BRK\|EXC\|ODS\|ssert" vm.mx/fat/x_*.txt | sort | uniq -c | sort -rn | head -40; tail -qn2 vm.mx/fat/x_*.txt | cut -c1-200

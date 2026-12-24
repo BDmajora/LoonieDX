@@ -1,0 +1,4 @@
+S=/tmp/claude-1000/s/326071798270/scratchpad; export S; rm -f $S/fix21.iso; cd $S; bash $S/bboth.sh fix21.iso opengl32 opengl32_apitest 2>&1 | /usr/bin/grep -iE "error|iso" | head; T=~/libernt/output-Clang-i386-debug/modules/rostests/apitests/opengl32/opengl32_apitest.exe; cp $T wgl/; cp $T wpm/
+(ISO=$S/fix21.iso timeout 420 ./bk.sh gl21 go.gl 300 wgl/opengl32_apitest.exe wgl/opengl32_winetest.exe) &
+rm -rf wpmres; T=80 timeout 95 ./w11a.sh wpm "opengl32_apitest.exe wgl_parameters" "opengl32_apitest.exe sw_pixelformat"; for f in wpmres/*.txt; do tr -d '\r' <$f | /usr/bin/grep -E "failed|executed" | tail -4; done; wait
+for f in vm.gl21/fat/g_*.txt; do tr -d '\r' < $f | /usr/bin/grep -E "Test failed|tests executed" | /usr/bin/grep -v " 0 failures" | head -5; done; /usr/bin/grep -h "executed" vm.gl21/fat/g_{wgl_par,sw_pix,wgl_window,winet}*; ls vm.gl21/fat/g_*.txt | wc -l

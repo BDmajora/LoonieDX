@@ -1,0 +1,4 @@
+2026-12-22T17:26:26.985Z Bash 
+. /tmp/claude-1000/s/326071798270/scratchpad/mic.env; cd $S; bash bt.sh -a i386 d3d8_apitest; mkdir -p wt8; cp ~/libernt/output-Clang-i386-debug/modules/rostests/apitests/d3d8/d3d8_apitest.exe wt8/; cp wt8/d3d8_apitest.exe w81/; rm -rf wt8res
+(T=70 timeout 100 ./w11a.sh wt8 "d3d8_apitest.exe translation" ; tail -4 wt8res/*.txt; /usr/bin/grep -c "Test failed" wt8res/*.txt; /usr/bin/grep "Test failed" wt8res/*.txt | sort | uniq -c | sort -rn | cut -c1-200| head -20) > w.t8 2>&1 &
+printf 'md x:\\w\ncopy %%R%%\\*.exe x:\\w\ncd /d x:\\w\nd3d8_apitest.exe translation > %%R%%\\p.txt 2>&1\n' > go.t8; ISO=$S/fix15.iso timeout 200 ./bk.sh t8 go.t8 90 w81/d3d8_apitest.exe | tail -1; wait; echo WIN; cat w.t8; echo LNT; tail -3 vm.t8/fat/p.txt;  /usr/bin/grep "Test failed" vm.t8/fat/p.txt | sed 's/ [0-5] to [0-5]:/ F to T:/' | sort | uniq -c | sort -rn | cut -c1-200| head -40

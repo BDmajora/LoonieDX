@@ -1,0 +1,11 @@
+2026-12-22T18:05:54.372Z Bash 
+. /tmp/claude-1000/s/326071798270/scratchpad/mic.env; cd $S; python3 - <<'E'
+s=open('w72/dbgc.c').read()
+s=s.replace('''   fflush(stdout);TerminateProcess''','''   {MEMORY_BASIC_INFORMATION mi;DWORD a=ev.u.Exception.ExceptionRecord.ExceptionInformation[1];int z;for(z=0;z<2;z++){VirtualQueryEx(pi.hProcess,(void*)(a-z),&mi,sizeof mi);printf("MEM %lx base %p alloc %p size %lx state %lx prot %lx type %lx\\n",a-z,mi.BaseAddress,mi.AllocationBase,mi.RegionSize,mi.State,mi.Protect,mi.Type);}printf("REG %lx %lx %lx %lx si %lx di %lx tid %lx\\n",x.Eax,x.Ebx,x.Ecx,x.Edx,x.Esi,x.Edi,ev.dwThreadId);
+   for(int j=0;j<24;j++)printf(" %lx",s[j]);puts("");
+   HANDLE sn=CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD,0);THREADENTRY32 te={sizeof te};if(Thread32First(sn,&te))do{if(te.th32OwnerProcessID!=ev.dwProcessId||te.th32ThreadID==ev.dwThreadId)continue;HANDLE h=OpenThread(THREAD_ALL_ACCESS,0,te.th32ThreadID);CONTEXT y={CONTEXT_FULL};GetThreadContext(h,&y);printf("THR %lx:",te.th32ThreadID);for(i=1500;i>16&&!ReadProcessMemory(pi.hProcess,(void*)y.Esp,s,i*4,&r);i-=16);o=0;for(int j=0;j<i&&o<40;j++)for(k=0;k<nm;k++)if(s[j]>m[k].b+0x1000&&s[j]<m[k].e){BYTE q[6]={0};ReadProcessMemory(pi.hProcess,(void*)(s[j]-6),q,6,&r);if(q[1]==0xe8||q[0]==0xff||q[3]==0xff||q[4]==0xff||q[2]==0xff){printf(" %s+%lx",m[k].n,s[j]-m[k].b);o++;}}puts("");CloseHandle(h);}while(Thread32Next(sn,&te));}
+   fflush(stdout);TerminateProcess''')
+s=s.replace('#include <psapi.h>','#include <psapi.h>\n#include <tlhelp32.h>')
+open('w72/dbgt.c','w').write(s)
+E
+i686-w64-mingw32-gcc -w -O1 -o w72/dbgt.exe w72/dbgt.c && cp ~/libernt/output-Clang-i386-debug/modules/rostests/apitests/d3d9/d3d9_apitest.exe w91/; sed 's/dbgc/dbgt/' go.gf1 > go.gf2; ISO=$S/fix17.iso timeout 280 ./bk.sh gf go.gf2 170 w91/d3d9_apitest.exe w72/dbgt.exe | tail -1; for i in 1 2 3 4; do echo "== $i"; /usr/bin/grep -A12 "EXC\|^MEM\|^THR" vm.gf/fat/p$i.txt | cut -c1-900 | head -40;done

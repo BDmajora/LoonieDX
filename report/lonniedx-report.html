@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LonnieDX: An Open Reimplementation of the Windows Graphics Stack, Verified by Differential Testing</title>
+<style>
+@page { size: A4; margin: 17mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font: 9.4pt/1.33 "Liberation Serif", "Times New Roman", serif; color: #000; margin: 0; hyphens: auto; }
+.bar { display: flex; justify-content: space-between; border-top: 1.6pt solid #000; border-bottom: .5pt solid #000; padding: 3pt 0; font-size: 8.2pt; }
+h1 { font-size: 18.5pt; line-height: 1.16; text-align: center; margin: 17pt 24pt 8pt; hyphens: none; }
+.auth { text-align: center; font-size: 11pt; margin: 0; } .aff { text-align: center; font-style: italic; font-size: 9pt; margin: 2pt 0 12pt; }
+.abs { margin: 0 26pt 4pt; font-size: 9pt; text-align: justify; } .abs p { margin: 0 0 4pt; }
+.rule { border-bottom: .5pt solid #000; margin: 8pt 0 10pt; }
+.cols { column-count: 2; column-gap: 7mm; text-align: justify; }
+h2 { font-size: 10.6pt; margin: 10pt 0 3pt; text-align: left; break-after: avoid; hyphens: none; }
+h3 { font-size: 9.4pt; font-style: italic; margin: 7pt 0 2pt; text-align: left; break-after: avoid; hyphens: none; }
+.cols > h2:first-child { margin-top: 0; }
+p { margin: 0 0 4.5pt; orphans: 2; widows: 2; }
+table { border-collapse: collapse; width: 100%; font-size: 8.1pt; line-height: 1.22; border-top: 1pt solid #000; border-bottom: 1pt solid #000; text-align: left; hyphens: none; }
+th { border-bottom: .5pt solid #000; font-weight: bold; } th, td { padding: 1.8pt 4pt 1.8pt 0; vertical-align: top; } .n { text-align: right; padding-right: 0; padding-left: 5pt; white-space: nowrap; }
+tr.sum td { border-top: .5pt solid #000; }
+figure { margin: 7pt 0 9pt; break-inside: avoid; } figcaption { font-size: 8.3pt; line-height: 1.25; margin: 0 0 3pt; text-align: left; } figure.pic figcaption { margin: 4pt 0 0; }
+svg { width: 100%; height: auto; display: block; } svg text { font-family: "Liberation Sans", Arial, sans-serif; }
+ol.ref { padding: 0; margin: 0; list-style: none; font-size: 8.1pt; line-height: 1.24; text-align: left; hyphens: none; } ol.ref li { padding-left: 16pt; text-indent: -16pt; margin-bottom: 2.4pt; overflow-wrap: anywhere; }
+code { font-family: "Liberation Mono", monospace; font-size: .86em; hyphens: none; overflow-wrap: anywhere; }
+.keep { break-inside: avoid; }
+ul { margin: 0 0 5pt; padding-left: 12pt; } li { margin-bottom: 1.5pt; }
+</style></head><body>
+<div class="bar"><span><b>LonnieDX Technical Report</b> No. 1</span><span>24 December 2026</span><span>Not peer reviewed</span></div>
+<h1>LonnieDX: An Open Reimplementation of the Windows Graphics Stack, Verified by Differential Testing</h1>
+<p class="auth">The LonnieDX Software Foundation</p><p class="aff">Based on LiberNT, ReactX and other open source projects credited in the text</p>
+<div class="abs"><p><b>Abstract.</b> Windows games depend on graphics interfaces introduced over some thirty years, and on behaviour that is often undocumented. We describe LonnieDX, an open source collection of runtimes, a desktop compositor and a graphics kernel for NT-compatible operating systems. It covers DirectDraw, Direct3D 1 to 12, OpenGL and Vulkan, and can load unmodified vendor drivers. Expected behaviour was taken from public documentation and from running identical test binaries on Windows 11. On the build studied, 24 DirectDraw and Direct3D 8 test programs made 5,469 checks in a virtual machine without a failure, and all 37 host tests selected for this repository passed. On an NVIDIA GTX 960, one fault in the unit of a time limit accounted for a complete freeze during the first display mode change; correcting it gave a working desktop. Even so, most games tried on that card with a later build failed, and the causes are largely unexplained. The method, the rules learned and the unsolved problems are recorded as a blueprint for reimplementing other Windows components.</p>
+<p><b>Keywords:</b> Direct3D, WDDM, operating system compatibility, clean-room reimplementation, differential testing, virtual machines</p></div>
+<div class="rule"></div>
+<div class="cols">
+<h2>1. Introduction</h2>
+<p>An operating system that aims to run Windows software must reproduce more than function signatures. Games rely on timing, tolerated errors and the exact effect of rarely used states. Vendor drivers rely on equally precise behaviour in the kernel. Much of this is absent from the documentation.</p>
+<p>LiberNT is a free NT operating system derived from ReactOS that targets Windows 11 compatibility [1]. LonnieDX gathers its graphics work, together with the virtual machine tools built to test it, in one repository for later use in LoonieNT. This report makes three contributions:</p>
+<ul><li>a description of a stack in which old Direct3D versions share one core and reach modern drivers through Direct3D 12;</li><li>a test method that uses Windows 11 as the reference without reading its code;</li><li>a set of kernel rules derived from failures of a real vendor driver, with tests that pin them.</li></ul>
+<p>The work builds on several projects, and authorship should be read accordingly. The graphics kernel, compositor and Direct3D 10 to 12 runtimes come mainly from LiberNT’s contributors. The Direct3D 8 and 9 runtimes come from ReactX. The mapping from Direct3D 9 to 12 is Microsoft’s open source code [2, 3].</p>
+<h2>2. Background and related work</h2>
+<p>Since Windows Vista, graphics drivers follow the Windows Display Driver Model (WDDM) [4]. A user-mode driver translates API calls into GPU commands, and a kernel-mode miniport controls the hardware. The graphics kernel sits between them and handles scheduling, video memory and display modes.</p>
+<p>Wine implements Direct3D mainly over OpenGL or Vulkan [5]. DXVK implements Direct3D 8 to 11 over Vulkan [6]. Both are designed to run above a host system’s own drivers. LonnieDX instead implements the driver interfaces of Windows, so a vendor’s Windows driver can be used without change. Mesa provides software renderers for machines with no usable GPU [7].</p>
+<h2>3. System design</h2>
+<h3>3.1 Runtimes</h3>
+<p>Figure 1 shows the main routes. DirectDraw, Direct3D 8 and Direct3D 9 each link the same static core. Direct3D 1 to 6, including execute buffers, are implemented on the Direct3D 7 device.</p>
+<figure class="pic"><svg viewBox="0 0 340 292" role="img" aria-label="Routes from the Direct3D runtimes to the display driver">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+<g fill="#fff" stroke="#000" stroke-width=".8"><rect x="2" y="4" width="74" height="32"/><rect x="84" y="4" width="54" height="32"/><rect x="146" y="4" width="54" height="32"/><rect x="208" y="4" width="60" height="32"/><rect x="276" y="4" width="62" height="32"/>
+<rect x="2" y="64" width="198" height="28" fill="#e8e8e8"/><rect x="84" y="126" width="116" height="28"/><rect x="146" y="180" width="122" height="28" fill="#e8e8e8"/><rect x="2" y="180" width="74" height="28"/><rect x="276" y="180" width="62" height="28"/><rect x="2" y="236" width="336" height="24" fill="#e8e8e8"/><rect x="2" y="266" width="336" height="22"/></g>
+<g font-size="8.2" text-anchor="middle"><text x="39" y="17">Direct3D 1–7</text><text x="39" y="29">ddraw</text><text x="111" y="17">Direct3D 8</text><text x="111" y="29">d3d8</text><text x="173" y="17">Direct3D 9</text><text x="173" y="29">d3d9</text><text x="238" y="17">Direct3D 12</text><text x="238" y="29">application</text><text x="307" y="17">Direct3D 10–11</text><text x="307" y="29">application</text>
+<text x="101" y="81">Shared Direct3D 9 core</text><text x="142" y="143">Direct3D 9 on 12</text><text x="207" y="197">Direct3D 12 runtime and driver</text><text x="39" y="192">Vendor D3D9</text><text x="39" y="203">driver</text><text x="307" y="192">D3D11 runtime</text><text x="307" y="203">and driver</text><text x="170" y="251">Graphics kernel: dxgkrnl, dxgmms2</text><text x="170" y="280">Vendor miniport, or software display driver</text></g>
+<g stroke="#000" stroke-width=".8" fill="none" marker-end="url(#a)"><path d="M39 36V63"/><path d="M111 36V63"/><path d="M173 36V63"/><path d="M39 92V179"/><path d="M142 92V125"/><path d="M173 154V179"/><path d="M238 36V179"/><path d="M307 36V179"/><path d="M39 208V235"/><path d="M207 208V235"/><path d="M307 208V235"/></g>
+<g font-size="7.2" font-style="italic"><text x="44" y="118">D3D9, if a</text><text x="44" y="127">driver</text><text x="44" y="136">exists</text><text x="147" y="112">D3D1–8, and D3D9</text><text x="147" y="121">otherwise</text></g></svg>
+<figcaption><b>Figure 1.</b> Preferred routes from the Direct3D runtimes to the display. Shaded boxes are shared components. If the first choice cannot be opened, the other Direct3D 9 route is tried.</figcaption></figure>
+<p>Two considerations led to this routing. Recent GPUs lack a Direct3D 9 driver but have a Direct3D 12 one, and Windows 11 itself supplies a mapping layer for that case. Direct3D 9 programs still use a native driver where one exists.</p>
+<h3>3.2 Kernel and compositor</h3>
+<p>The graphics kernel comprises <code>dxgkrnl</code> and <code>dxgmms2</code>. Its state machines are kept in files without kernel dependencies, which allows the shipped functions to be compiled into ordinary test programs. The compositor draws windows with Direct3D 11 and falls back first to software and then to GDI.</p>
+<figure><figcaption><b>Table 1.</b> Size of the main components in lines of C and C++ source, headers, comments and blank lines included.</figcaption>
+<table><tr><th>Component</th><th>Origin</th><th class="n">Lines</th></tr>
+<tr><td>Graphics kernel (<code>dxgkrnl</code>, <code>dxgmms2</code>)</td><td>LiberNT</td><td class="n">154,553</td></tr>
+<tr><td>Direct3D 8 and 9, shared code</td><td>ReactX</td><td class="n">59,894</td></tr>
+<tr><td>Direct3D 9 on 12</td><td>Microsoft</td><td class="n">93,485</td></tr>
+<tr><td>Direct3D 11, 12 and DXGI</td><td>LiberNT, Wine</td><td class="n">47,779</td></tr>
+<tr><td>Desktop compositor</td><td>LiberNT</td><td class="n">18,660</td></tr>
+<tr><td>DirectDraw, Direct3D 1–7</td><td>LiberNT</td><td class="n">10,206</td></tr>
+<tr><td>Vulkan loader</td><td>LiberNT</td><td class="n">9,499</td></tr>
+<tr><td>OpenGL library</td><td>LiberNT, ReactOS</td><td class="n">6,506</td></tr>
+<tr><td>Software Direct3D 9 driver</td><td>LiberNT</td><td class="n">5,973</td></tr></table></figure>
+<h2>4. Method</h2>
+<h3>4.1 Sources</h3>
+<p>Interfaces were taken from the public SDK and WDK headers. Behaviour came from Microsoft’s documentation and from black-box tests on Windows 11. Project rules prohibit leaked source and the transcription of disassembled code. In a few cases the vendor’s driver binary was examined to learn a fact needed for interoperability, such as the unit of a field.</p>
+<h3>4.2 Differential testing</h3>
+<p>The same test binary runs on Windows 11 and on the system under test, and results are compared check by check. A check that fails on Windows is treated as a wrong expectation. This matters in practice: Windows 11 failed 193 of 85,133 checks in Wine’s four main DirectDraw suites (Table 2).</p>
+<figure><figcaption><b>Table 2.</b> Windows 11 results of Wine’s DirectDraw suites, run as 32-bit programs in a virtual machine. These form the reference, not a result of LonnieDX.</figcaption>
+<table><tr><th>Suite</th><th class="n">Checks</th><th class="n">Failures</th><th class="n">Skipped</th></tr>
+<tr><td>ddraw1</td><td class="n">18,203</td><td class="n">61</td><td class="n">15</td></tr><tr><td>ddraw2</td><td class="n">20,488</td><td class="n">44</td><td class="n">19</td></tr><tr><td>ddraw4</td><td class="n">23,405</td><td class="n">44</td><td class="n">26</td></tr><tr><td>ddraw7</td><td class="n">23,037</td><td class="n">44</td><td class="n">27</td></tr><tr class="sum"><td>Total</td><td class="n">85,133</td><td class="n">193</td><td class="n">87</td></tr></table></figure>
+<h3>4.3 Levels of testing</h3>
+<p><i>Host tests</i> compile kernel or runtime functions into a normal Linux program and force a chosen order of events. <i>Virtual machine tests</i> boot the complete system under QEMU [8] with KVM [9] and use software drivers. <i>Hardware tests</i> were made on one computer with an NVIDIA GTX 960 and driver 582.78.</p>
+<p>Each Windows 11 run uses a disposable copy-on-write overlay, so the reference installation never changes.</p>
+<div class="keep"><h2>5. Results</h2>
+<h3>5.1 Automated tests</h3>
+<p>Table 3 gives the results. The virtual machine run covered 20 DirectDraw and 4 Direct3D 8 test programs on the build called fix76. The full-tree figure was recorded after the last merge with LiberNT and was not repeated for this report.</p></div>
+<figure><figcaption><b>Table 3.</b> Automated results. The unit differs by row.</figcaption>
+<table><tr><th>Test set</th><th>Unit</th><th class="n">Run</th><th class="n">Failed</th></tr>
+<tr><td>Host tests, this repository</td><td>programs</td><td class="n">37</td><td class="n">0</td></tr>
+<tr><td>DirectDraw and Direct3D 8 in a VM</td><td>checks</td><td class="n">5,469</td><td class="n">0</td></tr>
+<tr><td>Host tests, full LiberNT tree</td><td>tests</td><td class="n">1,027</td><td class="n">0</td></tr></table></figure>
+<h3>5.2 A freeze caused by a unit of time</h3>
+<p>On the GTX 960 the driver started, then the machine froze in the first display mode change. A watchdog that recorded the stuck thread’s stack showed the driver polling a display state with a two-second limit. The limit was held in a structure filled by the operating system. Its documentation gives no unit for the two fields involved. The kernel had stored 100-nanosecond units, while the driver compared them with clock ticks, so the limit never passed.</p>
+<p>With the fields in clock ticks, the mode change returned after 2 to 6 seconds, and the desktop and the games tried at that point ran. The fix ended the freeze but not its trigger: the state being polled still did not arrive in time.</p>
+<h3>5.3 Kernel rules</h3>
+<p>Further failures led to the rules in Table 4. Each is pinned by a host test. Their individual effect on hardware has not been isolated.</p>
+<figure><figcaption><b>Table 4.</b> Selected rules for a WDDM graphics kernel.</figcaption>
+<table><tr><th>Area</th><th>Rule</th></tr>
+<tr><td>Locks</td><td>Do not call the window manager while holding the shared-surface lock.</td></tr>
+<tr><td>Flips</td><td>Keep at most one flip pending per display source.</td></tr>
+<tr><td>Modes</td><td>Show the new primary surface before freeing the old one.</td></tr>
+<tr><td>Scheduling</td><td>Let paging work pass work that waits for a fence.</td></tr>
+<tr><td>Paging</td><td>Patch a paging buffer once, after its place in the queue is final.</td></tr>
+<tr><td>Memory</td><td>Return pooled paging buffers without relying on a worker that can block.</td></tr></table></figure>
+<h3>5.4 Games on hardware</h3>
+<p>A later build, fix68, was run on the same computer on 23 December 2026. Most games failed, and neither the NVIDIA control program nor its installer worked. Two of the crashes were traced to the way timed-out flips were copied, and that was changed in the next build. For most other failures the logs did not show a cause.</p>
+<h3>5.5 Precision in 32-bit programs</h3>
+<p>Direct3D 9 sets the x87 unit to single precision unless a program objects. In 32-bit runs, a conversion written with <code>double</code> then overflowed and turned the depth value 1.0 into 0. The 64-bit build was unaffected. Integer conversion removed the fault. Suites are therefore run as 32-bit programs as well.</p>
+<h2>6. Discussion</h2>
+<p>The three levels of testing found different faults. Host tests suited ordering problems, which a running system rarely repeats on demand. Virtual machines suited API behaviour. Only hardware exposed the assumptions of a vendor’s driver.</p>
+<p>The time-limit fault shows how a missing unit in the documentation can look like a defect in a driver. It also shows the value of recording where a thread is stuck before proposing a cause.</p>
+<p>Passing tests did not predict that games would work. Several games still failed although the interfaces they were thought to use passed. Such results narrow the search; they do not identify a cause.</p>
+<h2>7. Limitations</h2>
+<ul><li>Compatibility with games on real hardware is poor so far (Section 5.4), and changes made since are unproven there.</li><li>Hardware evidence comes from one GPU, one driver version and one computer. No build after the one called fix69 has been run on it.</li><li>The virtual machine uses software drivers and cannot show faults in a vendor’s driver or its presentation path.</li><li>The Windows 11 reference also ran in a virtual machine with a software renderer.</li><li>No Windows 11 run of the 24 programs in Section 5.1 was completed for this report.</li><li>No performance measurements are reported.</li><li>The repository has not been built outside LiberNT.</li></ul>
+<h2>8. Open problems</h2>
+<p>On the GTX 960, the compositor’s first synchronized flip never completes, while immediate flips do. The cause is unknown; flips that time out are retried as immediate ones. Many games have no sound, load slowly or fail to start for reasons not yet found. Known gaps include access to 24-bit and 32-bit depth buffers in DirectDraw, line patterns in Direct3D 8, and Direct3D Retained Mode. The repository lists them in full.</p>
+<h2>9. Conclusion</h2>
+<p>LonnieDX shows that one open code base can offer the Windows graphics interfaces from Direct3D 1 to 12 and drive an unmodified vendor driver to a working desktop. Reliable support for games on that hardware has not been reached. Its test method needs only documentation and a Windows 11 machine used as a black box, so it can be applied to other components. The next steps are to run the current build on the GTX 960, to run the failing games under a debugger, and to build the stack inside LoonieNT.</p>
+<h2>Availability</h2>
+<p>Source, tests, virtual machine tools and recorded Windows 11 results are in the LonnieDX repository, based on LiberNT commit <code>ad94352ce94</code> with further changes included. Windows itself is not included. The repository is licensed under GPL-3.0, and files from other projects keep their own licences.</p>
+<h2>Acknowledgements</h2>
+<p>This work depends on the contributors to LiberNT, ReactOS, ReactX, Wine, Mesa and LLVM, and on Microsoft’s open source releases. AI tools were used in development and in preparing this report. Windows and Direct3D are trademarks of Microsoft, which has no connection with this project.</p>
+<h2>References</h2>
+<ol class="ref">
+<li>[1] LiberNT. Source repository. https://github.com/LiberNT/LiberNT</li>
+<li>[2] Microsoft. D3D9On12. https://github.com/microsoft/D3D9On12</li>
+<li>[3] Microsoft. D3D12TranslationLayer. https://github.com/microsoft/D3D12TranslationLayer</li>
+<li>[4] Microsoft. Windows Display Driver Model (WDDM) design guide. Microsoft Learn. https://learn.microsoft.com/windows-hardware/drivers/display/</li>
+<li>[5] Wine. https://www.winehq.org</li>
+<li>[6] DXVK. https://github.com/doitsujin/dxvk</li>
+<li>[7] The Mesa 3D Graphics Library. https://mesa3d.org</li>
+<li>[8] F. Bellard. QEMU, a fast and portable dynamic translator. USENIX Annual Technical Conference, 2005.</li>
+<li>[9] A. Kivity, Y. Kamay, D. Laor, U. Lublin and A. Liguori. kvm: the Linux virtual machine monitor. Ottawa Linux Symposium, 2007.</li>
+</ol></div></body></html>

@@ -1,0 +1,11 @@
+2026-12-22T16:47:30.542Z Bash 
+. /tmp/claude-1000/s/326071798270/scratchpad/mic.env; cd $S; python3 - <<'E'
+s=open('w72/dbg.c').read()
+a='if(code==0x80000003&&first)first=0;else{cont'
+assert a in s
+s=s.replace(a,'if(code==0x80000003&&first)first=0;else if(code==0x80000003){CONTEXT x={CONTEXT_FULL};DWORD s[600];SIZE_T r=0;int j,k,o=0;HANDLE t=OpenThread(THREAD_ALL_ACCESS,0,ev.dwThreadId);GetThreadContext(t,&x);CloseHandle(t);ReadProcessMemory(pi.hProcess,(void*)x.Esp,s,sizeof s,&r);printf("BRK");for(j=0;j<600&&o<5;j++)for(k=0;k<nm;k++)if(s[j]>m[k].b+0x1000&&s[j]<m[k].e&&strstr(m[k].n,"d3d")){BYTE q[6]={0};ReadProcessMemory(pi.hProcess,(void*)(s[j]-6),q,6,&r);if(q[1]==0xe8||q[0]==0xff||q[3]==0xff||q[4]==0xff){printf(" %s+%lx",m[k].n,s[j]-m[k].b);o++;}}printf("\\n");}else{cont')
+s=s.replace('PROCESS_INFORMATION pi;','PROCESS_INFORMATION pi;setvbuf(stdout,0,_IONBF,0);',1) if 'setvbuf' not in s else s
+open('w72/dbgc.c','w').write(s)
+E
+sed -i 's/setvbuf(stdout,0,_IONBF,0);DEBUG_EVENT ev;/DEBUG_EVENT ev;setvbuf(stdout,0,_IONBF,0);/' w72/dbgc.c
+/usr/bin/grep -n "int main" -A25 d8dump.c | head -50; grep -n "UNBUF\|SKIP" d8dump.c

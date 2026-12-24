@@ -1,0 +1,9 @@
+%R%\user32_apitest.exe ClipCursor > %R%\aClipCursor.txt 2>&1
+%R%\user32_apitest.exe SetFocus > %R%\aSetFocus.txt 2>&1
+%R%\user32_apitest.exe SetActiveWindow > %R%\aSetActiveWindow.txt 2>&1
+%R%\user32_apitest.exe GetForegroundWindow > %R%\aGetForegroundWindow.txt 2>&1
+%R%\user32_apitest.exe CursorDisplayChange > %R%\aCursorDisplayChange.txt 2>&1
+%R%\user32_apitest.exe SetCursorPos > %R%\aSetCursorPos.txt 2>&1
+%R%\user32_winetest.exe input > %R%\uinput.txt 2>&1
+%R%\user32_winetest.exe monitor > %R%\umonitor.txt 2>&1
+%R%\user32_winetest.exe win > %R%\uwin.txt 2>&1

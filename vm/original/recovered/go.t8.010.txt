@@ -1,0 +1,2 @@
+2026-12-22T17:33:22.635Z Bash 
+. /tmp/claude-1000/s/326071798270/scratchpad/mic.env; cd $S; sed -i 's/dbg d3d8/dbgc d3d8/' go.t8d; ISO=$S/fix16.iso timeout 200 ./bk.sh t8d go.t8d 90 w81/d3d8_apitest.exe w72/dbgc.exe >/dev/null; tail -40 vm.t8d/fat/p.txt; sed -n 125,190p ~/libernt/dll/directx/reactx/d3d8/convert.cpp; diff w.r x.r | head -8; diff w.i x.i | /usr/bin/grep -v "D24\|D16\|D32\|D15\|P8\|VERT\|INDEX" | head -90; /usr/bin/grep -a "ASSERT\|Check\|failed" vm.t8d/r2/serial.log | tail -5

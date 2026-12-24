@@ -1,0 +1,1 @@
+cd /tmp/claude-1000/s/387131607767/scratchpad/vm; IMG=100 ISO=$PWD/$1 ./bk.sh sm go.cc 200 sm/*.exe sm/list.txt 2>/dev/null; f=vm.sm/fat/out/*ShaderModel2.txt; tail -4 $f; /usr/bin/grep -a "Test failed" $f | cut -c1-300 | head -${N:-60}

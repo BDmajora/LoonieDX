@@ -1,0 +1,1 @@
+cd /home/brody/libernt; timeout 60 python3 submodules/host-tests/d3d8native/d3d8native-declaration-test.py --root . --cc $(/usr/bin/grep -m1 CMAKE_CXX_COMPILER:F /tmp/claude-1000/s/387131607767/scratchpad/vm/ht2/CMakeCache.txt | cut -d= -f2)

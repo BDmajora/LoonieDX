@@ -1,0 +1,2 @@
+S=/tmp/claude-1000/s/326071798270/scratchpad; cd ~/libernt; CCACHE_DISABLE=1 ninja -C output-Clang-i386-debug comctl32_apitest user32_apitest 2>&1 | /usr/bin/grep -E "error|warning:|FAILED" | /usr/bin/grep -v "clang.*--target"
+cd $S; cp ~/libernt/output-Clang-i386-debug/modules/rostests/apitests/{comctl32/comctl32_apitest.exe,user32/user32_apitest.exe} cc/; rm -rf ccres; T=80 timeout 95 ./w11a.sh cc "comctl32_apitest.exe SysLinkMarkup" "user32_apitest.exe LongTextMessages">/dev/null 2>&1; for f in ccres/*; do echo $f; tail -25 "$f"; done
