@@ -15,7 +15,7 @@ def c(x,**a):
         r=json.loads(f.readline())
         if 'return' in r or 'error' in r: return r
 c('qmp_capabilities')
-K={'%':('shift','5'),'(':('shift','9'),')':('shift','0'),' ':'spc','\\':'backslash','.':'dot','-':'minus','/':'slash',':':('shift','semicolon'),'>':('shift','dot'),'&':('shift','7'),'_':('shift','minus'),'"':('shift','apostrophe'),'=':'equal'}
+K={'*': ('shift', '8'), '^': ('shift', '6'), '|':('shift','backslash'),'%':('shift','5'),'(':('shift','9'),')':('shift','0'),' ':'spc','\\':'backslash','.':'dot','-':'minus','/':'slash',':':('shift','semicolon'),'>':('shift','dot'),'&':('shift','7'),'_':('shift','minus'),'"':('shift','apostrophe'),'=':'equal'}
 def key(*k): c('send-key',keys=[{'type':'qcode','data':x} for x in k],**{'hold-time':60}); time.sleep(.13)
 for a in sys.argv[2:]:
     if a.startswith('shot:'): print(c('screendump',filename=a[5:],format='png')); 

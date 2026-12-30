@@ -3,7 +3,7 @@
 # LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
 # PURPOSE:     Boot an installation ISO headless in QEMU with a shared drive, a serial log and a QMP socket
 # COPYRIGHT:   Copyright 2026 LoonieDX contributors
-import argparse, os, shlex, shutil, subprocess, sys, time
+import argparse, os, shlex, shutil, socket, subprocess, sys, threading, time
 
 p = argparse.ArgumentParser()
 p.add_argument('dir', help='state directory: vars.fd, serial.log, qemu.log, qmp, pid')
@@ -29,9 +29,36 @@ cmd = ['qemu-system-x86_64', '-machine', 'q35,accel=' + a.accel, '-cpu', 'host' 
        '-drive', 'if=none,id=u,format=raw,readonly=on,file=' + a.iso, '-device', 'usb-storage,bus=x.0,drive=u,bootindex=0',
        '-drive', share + ',format=raw,if=none,id=f', '-device', 'usb-storage,bus=x.0,drive=f',
        *shlex.split(a.vga), '-display', 'none', '-nic', 'none', *shlex.split(a.extra),
-       '-serial', 'file:' + at('serial.log'), '-qmp', 'unix:' + at('qmp') + ',server,nowait', '-no-reboot']
+       '-serial', 'file:' + at('serial.log'), '-qmp', 'unix:' + at('qmp') + ',server,nowait',
+       '-qmp', 'unix:' + at('poke') + ',server,nowait', '-no-reboot']
+
+
+def poke():
+    # QEMU 11 can leave a disk request waiting until something wakes its event loop
+    while True:
+        try:
+            s = socket.socket(socket.AF_UNIX)
+            s.connect(at('poke'))
+            f = s.makefile('rw')
+            f.readline()
+            f.write('{"execute":"qmp_capabilities"}\n')
+            while True:
+                f.write('{"execute":"query-status"}\n')
+                f.flush()
+                if not f.readline():
+                    return
+                time.sleep(0.05)
+        except (FileNotFoundError, ConnectionRefusedError):
+            time.sleep(0.05)
+        except OSError:
+            return
+
+
+if os.path.exists(at('poke')):
+    os.unlink(at('poke'))
 with open(at('qemu.log'), 'w') as log:
     vm = subprocess.Popen(cmd, stdout=log, stderr=log)
+threading.Thread(target=poke, daemon=True).start()
 with open(at('pid'), 'w') as f:
     f.write(str(vm.pid))
 try:
